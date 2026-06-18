@@ -8,6 +8,8 @@ export type Game = {
   color: string;
   cat: "classic" | "social" | "word" | "creative";
   age: "18+" | "all";
+  /** Set true once the game has a real screen. Unbuilt games are hidden. */
+  built?: boolean;
 };
 
 export const GAMES: Game[] = [
@@ -19,6 +21,7 @@ export const GAMES: Game[] = [
     color: COLORS.mint,
     cat: "social",
     age: "all",
+    built: true,
   },
   {
     id: "spin_bottle",
@@ -28,6 +31,7 @@ export const GAMES: Game[] = [
     color: "#D92020",
     cat: "classic",
     age: "18+",
+    built: true,
   },
   {
     id: "secret_number",
@@ -37,6 +41,7 @@ export const GAMES: Game[] = [
     color: COLORS.mint,
     cat: "creative",
     age: "all",
+    built: true,
   },
   {
     id: "drawing",
@@ -82,6 +87,7 @@ export const GAMES: Game[] = [
     color: COLORS.tomato,
     cat: "social",
     age: "all",
+    built: true,
   },
   {
     id: "never_have",
@@ -120,6 +126,9 @@ export const GAMES: Game[] = [
     age: "all",
   },
 ];
+
+/** Only the games that are actually playable — used by the home grid. */
+export const LIVE_GAMES: Game[] = GAMES.filter((g) => g.built);
 
 export type CategoryId = "all" | "classic" | "social" | "word" | "creative";
 
