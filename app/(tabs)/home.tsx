@@ -17,7 +17,7 @@ import StickerButton from "@/components/ui/StickerButton";
 import TabBar from "@/components/ui/TabBar";
 import Bub from "@/components/mascot/Bub";
 import GameIcon from "@/components/game-icons/GameIcon";
-import { GAMES, Game, CATEGORIES } from "@/data/games";
+import { LIVE_GAMES, Game, CATEGORIES } from "@/data/games";
 import { useApp } from "@/store/useApp";
 import { COLORS, FONTS, RADIUS } from "@/theme/tokens";
 import { promptAndPickAvatar } from "@/utils/pickAvatar";
@@ -245,8 +245,8 @@ export default function HomeScreen() {
 
   const filtered =
     state.category === "all"
-      ? GAMES
-      : GAMES.filter((g) => g.cat === state.category);
+      ? LIVE_GAMES
+      : LIVE_GAMES.filter((g) => g.cat === state.category);
 
   const categoryLabel =
     state.category === "all"
